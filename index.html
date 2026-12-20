@@ -840,7 +840,7 @@ html[lang="en"] .banner b{ font-size:clamp(20px, 6.2vw, 30px); }
       punchWords: ['碰！', '啪！', '砰！', '哎唷！', '咚！', '揍！', '啪！', '磅！'],
       forgiveLabel: '🙏 別再打了，原諒他',
       forgiveLabelDone: '🕊️ 已原諒！',
-      forgiveBadge: '🕊️ 原諒完成・大肚量模式',
+      forgiveBadge: '🕊️ 原諒・大肚量模式',
       forgiveLine: '謝謝你原諒我！！我以後一定好好做人！！',
       forgiveHint: '已原諒！如果改變心意，再點角色就能繼續揍 👊',
       startBubble: '喂，是誰想揍我啊？',
@@ -1486,6 +1486,7 @@ html[lang="en"] .banner b{ font-size:clamp(20px, 6.2vw, 30px); }
       hintEl.textContent = L.forgiveHint;
       stageEl.setAttribute('aria-label', L.forgiveAria);
       btnForgive.textContent = L.forgiveLabelDone;
+      gaugeLabel.textContent = state.pct >= 100 ? L.gaugeDone : L.gaugeLabel;
       if(bubbleEl.classList.contains('show')) bubbleText.textContent = L.forgiveLine;
     } else {
       if(state.autoName) hudName.textContent = L.defaultName;
