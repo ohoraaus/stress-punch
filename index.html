@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f3ba3e">
-<meta name="description" content="직장에서 쥐어패고 싶은 사람 이름 적고 뚜들겨 패서 스트레스 푸세요! 코믹 2D 펀치 미니게임">
+<meta name="description" id="meta-desc" content="직장에서 쥐어패고 싶은 사람 이름 적고 뚜들겨 패서 스트레스 푸세요! 코믹 2D 펀치 미니게임">
 <title>직장 스트레스 해소 펀치</title>
+<!-- 한국어·영어는 내장 폰트, 일본어·번체 중국어는 웹폰트(없으면 기기 폰트로 대체) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@800&family=Mochiy+Pop+One&family=Noto+Sans+TC:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HG5PGE2VM8"></script>
 <script>
@@ -366,6 +370,53 @@ fieldset{ margin:0; padding:0; border:0; min-width:0; }
 .btn-sound:active{ transform:translateY(3px); box-shadow:0 1px 0 var(--ink); }
 .btn-sound[aria-pressed="false"]{ opacity:.6; }
 
+/* ================= 언어 전환 버튼 ================= */
+.langbar{ display:flex; justify-content:center; margin:0 0 13px; }
+.langbar-in{
+  display:inline-flex; align-items:center; gap:3px; padding:4px;
+  background:var(--ink); border:3.5px solid var(--ink); border-radius:999px;
+  box-shadow:0 4px 0 rgba(29,22,17,.45); max-width:100%;
+}
+.lang-btn{
+  appearance:none; -webkit-appearance:none; border:2.5px solid transparent; border-radius:999px;
+  background:transparent; color:var(--cream);
+  font-family:var(--ff); font-size:13px; line-height:1; letter-spacing:.01em;
+  padding:7px 10px 6px; min-height:31px; white-space:nowrap; cursor:pointer;
+  transition:background .12s ease, color .12s ease, transform .08s ease;
+}
+.lang-btn:hover{ color:var(--yellow); }
+.lang-btn:active{ transform:translateY(1px); }
+.lang-btn:focus-visible{ outline:3px solid var(--blue); outline-offset:2px; }
+.lang-btn[aria-pressed="true"]{
+  background:var(--yellow); color:var(--ink); border-color:var(--ink);
+  box-shadow:0 2px 0 rgba(0,0,0,.35); cursor:default;
+}
+@media (max-width:359px){
+  .langbar-in{ gap:1px; padding:3px; }
+  .lang-btn{ font-size:12px; padding:6px 7px 5px; }
+}
+
+/* --- 언어별 글꼴 · 제목 크기 보정 --- */
+html[lang="en"] .ht-line{ font-size:clamp(33px, 10.6vw, 56px); letter-spacing:-.02em; }
+html[lang="ja"] .ht-line{ font-size:clamp(35px, 11.2vw, 56px); }
+html[lang="zh-Hant"] .ht-line{ font-size:clamp(35px, 11.6vw, 58px); }
+html[lang="ja"]{
+  --fd:'Mochiy Pop One','Jua','Hiragino Maru Gothic ProN','Hiragino Sans','Yu Gothic',sans-serif;
+  --ff:'Zen Maru Gothic','Jua','Hiragino Maru Gothic ProN','Hiragino Sans','Yu Gothic',sans-serif;
+  --fu:'Zen Maru Gothic',-apple-system,'Hiragino Sans','Yu Gothic','Noto Sans JP',sans-serif;
+}
+html[lang="zh-Hant"]{
+  --fd:'Chiron GoRound TC','Jua','PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif;
+  --ff:'Noto Sans TC','Jua','PingFang TC','Microsoft JhengHei',sans-serif;
+  --fu:'Noto Sans TC',-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
+}
+html[lang="en"] .stage-badge{ font-size:12.5px; }
+html[lang="ja"] .stage-badge, html[lang="zh-Hant"] .stage-badge{ font-size:12.5px; }
+html[lang="en"] .btn-forgive{ font-size:17px; }
+html[lang="ja"] .btn-forgive, html[lang="zh-Hant"] .btn-forgive{ font-size:17px; }
+html[lang="en"] .bubble, html[lang="ja"] .bubble, html[lang="zh-Hant"] .bubble{ font-size:clamp(13.5px, 3.8vw, 17px); }
+html[lang="en"] .banner b{ font-size:clamp(20px, 6.2vw, 30px); }
+
 /* --- 넓은 화면 (태블릿 · PC · 보기 전용 링크) --- */
 @media (min-width: 820px){
   .machine{ max-width:880px; padding-top:28px; }
@@ -393,62 +444,72 @@ fieldset{ margin:0; padding:0; border:0; min-width:0; }
 <body>
 <main class="machine" id="app">
 
+  <!-- ================= 언어 전환 ================= -->
+  <nav class="langbar" aria-label="Language">
+    <div class="langbar-in" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true" lang="ko">한국어</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false" lang="ja">日本語</button>
+      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh-Hant">繁體中文</button>
+    </div>
+  </nav>
+
   <!-- ================= 시작 화면 ================= -->
-  <section id="screen-start" class="screen start" aria-label="직장 스트레스 해소 펀치 시작 화면">
+  <section id="screen-start" class="screen start" aria-label="직장 스트레스 해소 펀치 시작 화면" data-i18n-aria="startAria">
     <header class="hero">
-      <div class="hero-kicker">직장인 스트레스 해소기</div>
+      <div class="hero-kicker" data-i18n="heroKicker">직장인 스트레스 해소기</div>
       <h1 class="hero-title">
-        <span class="ht-line ht-l1">직장 스트레스</span>
-        <span class="ht-line ht-l2">해소 펀치!</span>
+        <span class="ht-line ht-l1" data-i18n="heroL1">직장 스트레스</span>
+        <span class="ht-line ht-l2" data-i18n="heroL2">해소 펀치!</span>
       </h1>
       <div class="hero-glove" aria-hidden="true"></div>
     </header>
 
-    <p class="lead">“직장에서 <mark>쥐어패고 싶은 사람</mark> 이름 적고 뚜들겨 패서 스트레스 푸세요!”</p>
+    <p class="lead" data-i18n-html="lead">“직장에서 <mark>쥐어패고 싶은 사람</mark> 이름 적고 뚜들겨 패서 스트레스 푸세요!”</p>
 
-    <section class="card" aria-label="게임 시작 설정">
-      <label class="field-label" for="name-input">쥐어패고 싶은 사람 이름</label>
+    <section class="card" aria-label="게임 시작 설정" data-i18n-aria="cardAria">
+      <label class="field-label" for="name-input" data-i18n="nameLabel">쥐어패고 싶은 사람 이름</label>
       <input id="name-input" class="text-input" type="text" inputmode="text" maxlength="12"
-             placeholder="예: 김부장" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="예: 김부장" data-i18n-placeholder="namePlaceholder" autocomplete="off" autocapitalize="off" spellcheck="false"
              enterkeyhint="go" aria-describedby="name-help">
-      <p id="name-help" class="help">비워 두면 오늘의 타겟은 “김부장”으로 정해져요. (최대 12글자)</p>
+      <p id="name-help" class="help" data-i18n="nameHelp">비워 두면 오늘의 타겟은 “김부장”으로 정해져요. (최대 12글자)</p>
 
       <fieldset class="gender-set">
-        <legend class="field-label">캐릭터 성별 골라주세요</legend>
-        <div class="gender-row" role="radiogroup" aria-label="캐릭터 성별">
+        <legend class="field-label" data-i18n="genderLegend">캐릭터 성별 골라주세요</legend>
+        <div class="gender-row" role="radiogroup" aria-label="캐릭터 성별" data-i18n-aria="genderAria">
           <button type="button" class="gender-btn" id="g-m" role="radio" aria-checked="true" data-gender="m">
             <span class="g-avatar" aria-hidden="true"></span>
-            <span class="g-label">남자</span>
+            <span class="g-label" data-i18n="gMale">남자</span>
           </button>
           <button type="button" class="gender-btn" id="g-f" role="radio" aria-checked="false" data-gender="f">
             <span class="g-avatar" aria-hidden="true"></span>
-            <span class="g-label">여자</span>
+            <span class="g-label" data-i18n="gFemale">여자</span>
           </button>
         </div>
       </fieldset>
 
-      <button type="button" id="btn-start" class="btn-primary">게임 시작 🥊</button>
+      <button type="button" id="btn-start" class="btn-primary" data-i18n="startBtn">게임 시작 🥊</button>
     </section>
 
-    <p class="fineprint">재미로만 즐겨 주세요 😄 실제 사람은 때리면 안 돼요!<br>이름은 이 화면에서만 쓰이고 기기 밖으로 나가지 않아요.</p>
+    <p class="fineprint" data-i18n-html="fineprint">재미로만 즐겨 주세요 😄 실제 사람은 때리면 안 돼요!<br>이름은 이 화면에서만 쓰이고 기기 밖으로 나가지 않아요.</p>
 
-    <aside class="res-links" aria-label="@ohoraaus 스레드 안내">
-      <p class="rl-note">이 게임 만든 사람 구경하러 가기</p>
+    <aside class="res-links" aria-label="@ohoraaus 스레드 안내" data-i18n-aria="threadsAsideAria">
+      <p class="rl-note" data-i18n="threadsNote">이 게임 만든 사람 구경하러 가기</p>
       <a class="rl-btn" href="https://www.threads.com/@ohoraaus" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/></svg>
-        <span>@ohoraaus 스레드 구경하기</span>
+        <span data-i18n="threadsBtn">@ohoraaus 스레드 구경하기</span>
         <span aria-hidden="true">↗</span>
       </a>
     </aside>
   </section>
 
   <!-- ================= 게임 화면 ================= -->
-  <section id="screen-game" class="screen game" hidden aria-label="직장 스트레스 해소 펀치 게임 화면">
+  <section id="screen-game" class="screen game" hidden aria-label="직장 스트레스 해소 펀치 게임 화면" data-i18n-aria="gameAria">
     <div class="game-grid">
-      <header class="hud" aria-label="게임 현황">
+      <header class="hud" aria-label="게임 현황" data-i18n-aria="hudAria">
         <div class="hud-top">
           <div class="hud-target">
-            <span class="hud-k">오늘의 타겟</span>
+            <span class="hud-k" data-i18n="targetK">오늘의 타겟</span>
             <strong id="hud-name" class="hud-name">김부장</strong>
           </div>
           <div id="hud-stage" class="stage-badge s1">1단계 · 기세등등</div>
@@ -459,13 +520,13 @@ fieldset{ margin:0; padding:0; border:0; min-width:0; }
               <span id="gauge-label">스트레스 해소</span>
               <b id="gauge-pct">0%</b>
             </div>
-            <div id="gauge" class="gauge" role="progressbar" aria-label="스트레스 해소 게이지" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="gauge" class="gauge" role="progressbar" aria-label="스트레스 해소 게이지" data-i18n-aria="gaugeAria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
               <i id="gauge-fill"></i>
             </div>
           </div>
           <div class="hit-box">
-            <span class="hit-k">때린 횟수</span>
-            <span class="hit-v"><b id="hit-num">0</b><span class="hit-u">대</span></span>
+            <span class="hit-k" data-i18n="hitK">때린 횟수</span>
+            <span class="hit-v"><b id="hit-num">0</b><span class="hit-u" data-i18n="hitUnit">대</span></span>
           </div>
         </div>
       </header>
@@ -494,7 +555,7 @@ fieldset{ margin:0; padding:0; border:0; min-width:0; }
 
       <div class="controls">
         <button type="button" id="btn-forgive" class="btn-forgive">🙏 그만 패고 용서해주기</button>
-        <button type="button" id="btn-reset" class="btn-reset">🔄 다른 사람 패기 <small>(초기화)</small></button>
+        <button type="button" id="btn-reset" class="btn-reset" data-i18n-html="resetBtn">🔄 다른 사람 패기 <small>(초기화)</small></button>
         <button type="button" id="btn-sound" class="btn-sound" aria-pressed="true" aria-label="효과음 끄기">🔊</button>
       </div>
     </div>
@@ -515,6 +576,297 @@ fieldset{ margin:0; padding:0; border:0; min-width:0; }
 <script>
 (function(){
   'use strict';
+
+  /* ============================================================
+     언어 전환 (한국어 · English · 日本語 · 繁體中文)
+     - 기본값은 한국어, 버튼을 누르면 전환되며 localStorage('bp.lang')에 저장한다.
+     - GA4·@ohoraaus 스레드 버튼·쿠팡 파트너스 버튼/고지 문구는 언어와 무관하게 그대로 둔다.
+     ============================================================ */
+  var I18N = {
+    ko: {
+      htmlLang: 'ko',
+      title: '직장 스트레스 해소 펀치',
+      desc: '직장에서 쥐어패고 싶은 사람 이름 적고 뚜들겨 패서 스트레스 푸세요! 코믹 2D 펀치 미니게임',
+      startAria: '직장 스트레스 해소 펀치 시작 화면',
+      heroKicker: '직장인 스트레스 해소기',
+      heroL1: '직장 스트레스',
+      heroL2: '해소 펀치!',
+      lead: '“직장에서 <mark>쥐어패고 싶은 사람</mark> 이름 적고 뚜들겨 패서 스트레스 푸세요!”',
+      cardAria: '게임 시작 설정',
+      nameLabel: '쥐어패고 싶은 사람 이름',
+      namePlaceholder: '예: 김부장',
+      nameHelp: '비워 두면 오늘의 타겟은 “김부장”으로 정해져요. (최대 12글자)',
+      defaultName: '김부장',
+      genderLegend: '캐릭터 성별 골라주세요',
+      genderAria: '캐릭터 성별',
+      gMale: '남자',
+      gFemale: '여자',
+      startBtn: '게임 시작 🥊',
+      fineprint: '재미로만 즐겨 주세요 😄 실제 사람은 때리면 안 돼요!<br>이름은 이 화면에서만 쓰이고 기기 밖으로 나가지 않아요.',
+      threadsAsideAria: '@ohoraaus 스레드 안내',
+      threadsNote: '이 게임 만든 사람 구경하러 가기',
+      threadsBtn: '@ohoraaus 스레드 구경하기',
+      gameAria: '직장 스트레스 해소 펀치 게임 화면',
+      hudAria: '게임 현황',
+      targetK: '오늘의 타겟',
+      gaugeLabel: '스트레스 해소',
+      gaugeAria: '스트레스 해소 게이지',
+      hitK: '때린 횟수',
+      hitUnit: '대',
+      stageAria: '타겟을 때리려면 화면을 누르세요. 키보드는 스페이스나 엔터.',
+      forgiveAria: '용서 완료. 다시 때리려면 화면을 누르세요. 키보드는 스페이스나 엔터.',
+      resetBtn: '🔄 다른 사람 패기 <small>(초기화)</small>',
+      soundOff: '효과음 끄기',
+      soundOn: '효과음 켜기',
+      stages: {
+        1: { badge:'1단계 · 기세등등', hint:'얼굴을 콕콕 눌러서 패세요! 👊' },
+        2: { badge:'2단계 · 무릎 꿇음', hint:'무릎 꿇었다! 계속 패서 싹싹 빌게 만드세요 👊' },
+        3: { badge:'3단계 · 엎드려 뻗쳐', hint:'엎드려 뻗쳐 완료! 이제 마음껏 패세요 👊🔥' }
+      },
+      lines: {
+        1: ['뭐야… 지금 나한테 손대는 거야?', '어이, 장난 아니지?', '야! 내 셔츠 구겨졌잖아!', '아야! 방금 건 좀 아팠어!', '너… 오늘 진짜 각오한 거야?', '잠깐만, 표정 좀 바뀌는데?'],
+        2: ['죄… 죄송합니다!', '살려주세요ㅠㅠ', '다신 안 그럴게요!', '제가 잘못했습니다 흑흑', '무릎이… 무릎이 아파요…', '그만… 그만 때려주세요!'],
+        3: ['엎드려 뻗쳐라니… 이게 무슨…', '하아… 하아… 아직도 화가 안 풀렸어요?', '뭐든 하겠습니다… 허억…', '이 자세… 의외로 편하네요…', '복근이… 복근이 타들어가요…', '저… 이제 진짜 반성 중입니다…']
+      },
+      punchWords: ['퍽!', '빡!', '쾅!', '아얏!', '꽝!', '얍!', '퍽!', '빡!'],
+      forgiveLabel: '🙏 그만 패고 용서해주기',
+      forgiveLabelDone: '🕊️ 용서 완료!',
+      forgiveBadge: '🕊️ 용서 완료 · 대인배 모드',
+      forgiveLine: '용서해주셔서 감사합니다!! 앞으론 똑바로 살겠습니다!!',
+      forgiveHint: '용서 완료! 마음이 바뀌면 캐릭터를 다시 눌러 패세요 👊',
+      startBubble: '어이, 누가 나 좀 때려볼 셈이야?',
+      startAnnounce: '{name} 등장! {badge}',
+      forgiveBannerMain: '🕊️ 자비로운 용서 완료!',
+      forgiveBannerSub: '오늘도 대인배셨습니다 😌',
+      forgiveAnnounce: '용서 완료! 대인배 모드. {line}',
+      resumeAnnounce: '다시 패기 시작! {badge}',
+      stage2BannerMain: '2단계 · 무릎 꿇음!',
+      stage2BannerSub: '싹싹 빌기 시작한다…',
+      stage3BannerMain: '3단계 · 엎드려 뻗쳐!',
+      stage3BannerSub: '이제 마음껏 패세요!',
+      hitAnnounce: '{n}대! {badge}',
+      doneBannerMain: '스트레스 해소 100%!',
+      doneBannerSub: '오늘도 수고했어요 😌',
+      doneAnnounce: '스트레스 해소 100퍼센트! 오늘도 수고했어요',
+      gaugeDone: '스트레스 해소 완료! 😌',
+      combo: '🔥 {n}콤보!'
+    },
+    en: {
+      htmlLang: 'en',
+      title: 'Work Stress Relief Punch',
+      desc: 'Type the name of someone from work you want to punch and beat the stress away! A comic 2D punch mini-game.',
+      startAria: 'Work Stress Relief Punch start screen',
+      heroKicker: 'OFFICE STRESS RELIEVER',
+      heroL1: 'Work Stress',
+      heroL2: 'Relief Punch!',
+      lead: '“Type the name of <mark>someone from work you want to punch</mark> and beat the stress out of your system!”',
+      cardAria: 'Game start settings',
+      nameLabel: 'Who do you want to punch?',
+      namePlaceholder: 'e.g. Mr. Kim',
+      nameHelp: 'Leave it blank and today’s target will be “Mr. Kim.” (Up to 12 characters)',
+      defaultName: 'Mr. Kim',
+      genderLegend: 'Choose a character',
+      genderAria: 'Character gender',
+      gMale: 'Male',
+      gFemale: 'Female',
+      startBtn: 'Start Game 🥊',
+      fineprint: 'Just for fun 😄 Never hit real people!<br>Your name is only used on this screen and never leaves your device.',
+      threadsAsideAria: '@ohoraaus on Threads',
+      threadsNote: 'Meet the maker of this game',
+      threadsBtn: 'Visit @ohoraaus on Threads',
+      gameAria: 'Work Stress Relief Punch game screen',
+      hudAria: 'Game status',
+      targetK: 'Today’s target',
+      gaugeLabel: 'Stress relieved',
+      gaugeAria: 'Stress relief gauge',
+      hitK: 'Hits landed',
+      hitUnit: 'hits',
+      stageAria: 'Tap the screen to hit the target. Press Space or Enter on a keyboard.',
+      forgiveAria: 'Forgiven. To start punching again, tap the screen. Press Space or Enter on a keyboard.',
+      resetBtn: '🔄 Punch Someone Else <small>(Reset)</small>',
+      soundOff: 'Mute sound effects',
+      soundOn: 'Unmute sound effects',
+      stages: {
+        1: { badge:'Stage 1 · Cocky', hint:'Tap the face again and again to punch! 👊' },
+        2: { badge:'Stage 2 · Kneeling', hint:'They’re on their knees! Keep punching till they beg 👊' },
+        3: { badge:'Stage 3 · Push-Up Position', hint:'Push-up position complete! Now punch away 👊🔥' }
+      },
+      lines: {
+        1: ['What… you’re putting your hands on me?', 'Hey, this is no joke!', 'Oi! You wrinkled my shirt!', 'Ouch! That one actually hurt!', 'You… are you really ready for this today?', 'Wait—your face is changing…'],
+        2: ['I-I’m sorry!', 'Please have mercy on me!', 'I’ll never do it again!', 'It was my fault, I’m sorry!', 'My knees… my knees hurt…', 'Stop… please stop hitting me!'],
+        3: ['Push-ups?! What kind of…', 'Huff… huff… Still not over it?', 'I’ll do anything… hngh…', 'This pose… is oddly comfortable…', 'My abs… my abs are burning…', 'I… I’m truly sorry now…']
+      },
+      punchWords: ['WHAM!', 'POW!', 'BAM!', 'OUCH!', 'BONK!', 'JAB!', 'BOP!', 'THWAP!'],
+      forgiveLabel: '🙏 Stop & Forgive',
+      forgiveLabelDone: '🕊️ Forgiven!',
+      forgiveBadge: '🕊️ Forgiven · Big-Hearted Mode',
+      forgiveLine: 'Thank you for forgiving me!! I’ll live right from now on!!',
+      forgiveHint: 'Forgiven! If you change your mind, tap the character to punch again 👊',
+      startBubble: 'Hey, who thinks they can take a swing at me?',
+      startAnnounce: '{name} appears! {badge}',
+      forgiveBannerMain: '🕊️ Mercifully Forgiven!',
+      forgiveBannerSub: 'A true big heart again today 😌',
+      forgiveAnnounce: 'Forgiven! Big-hearted mode. {line}',
+      resumeAnnounce: 'Back to punching! {badge}',
+      stage2BannerMain: 'Stage 2 · Kneeling!',
+      stage2BannerSub: 'They’re starting to beg…',
+      stage3BannerMain: 'Stage 3 · Push-Up Position!',
+      stage3BannerSub: 'Now punch all you want!',
+      hitAnnounce: '{n} hits! {badge}',
+      doneBannerMain: 'Stress 100% Relieved!',
+      doneBannerSub: 'Another job well done today 😌',
+      doneAnnounce: 'Stress 100 percent relieved! You did well today',
+      gaugeDone: 'Stress fully relieved! 😌',
+      combo: '🔥 {n} COMBO!'
+    },
+    ja: {
+      htmlLang: 'ja',
+      title: '職場ストレス発散パンチ',
+      desc: '職場で殴りたい相手の名前を書いて、殴ってストレスを発散しよう！コミカル2Dパンチミニゲーム',
+      startAria: '職場ストレス発散パンチ スタート画面',
+      heroKicker: '会社員のストレス発散マシン',
+      heroL1: '職場ストレス',
+      heroL2: '発散パンチ！',
+      lead: '「職場で<mark>殴りたい相手</mark>の名前を書いて、ボコボコにしてストレスを発散しよう！」',
+      cardAria: 'ゲーム開始設定',
+      nameLabel: '殴りたい相手の名前',
+      namePlaceholder: '例：キム部長',
+      nameHelp: '空欄のままなら、今日のターゲットは「キム部長」になります。（最大12文字）',
+      defaultName: 'キム部長',
+      genderLegend: 'キャラクターの性別を選んでください',
+      genderAria: 'キャラクターの性別',
+      gMale: '男性',
+      gFemale: '女性',
+      startBtn: 'ゲームスタート 🥊',
+      fineprint: 'お楽しみ用です 😄 実際の人を殴ってはいけません！<br>名前はこの画面でのみ使われ、端末の外に送信されません。',
+      threadsAsideAria: '@ohoraaus のThreads案内',
+      threadsNote: 'このゲームを作った人をのぞいてみる',
+      threadsBtn: '@ohoraaus のThreadsを見る',
+      gameAria: '職場ストレス発散パンチ ゲーム画面',
+      hudAria: 'ゲーム状況',
+      targetK: '今日のターゲット',
+      gaugeLabel: 'ストレス発散',
+      gaugeAria: 'ストレス発散ゲージ',
+      hitK: '殴った回数',
+      hitUnit: '回',
+      stageAria: 'ターゲットを殴るには画面をタップしてください。キーボードはスペースかEnter。',
+      forgiveAria: '許しました。もう一度殴るには画面をタップしてください。キーボードはスペースかEnter。',
+      resetBtn: '🔄 別の人を殴る <small>（リセット）</small>',
+      soundOff: '効果音オフ',
+      soundOn: '効果音オン',
+      stages: {
+        1: { badge:'ステージ1・威張り中', hint:'顔をポチポチ押して殴ろう！ 👊' },
+        2: { badge:'ステージ2・ひざまずき', hint:'ひざまずいた！続けて殴って謝らせよう 👊' },
+        3: { badge:'ステージ3・腕立て伏せ', hint:'腕立て伏せ完了！あとは思う存分殴ろう 👊🔥' }
+      },
+      lines: {
+        1: ['なんだ…今オレに手を出したのか？', 'おい、冗談じゃないぞ？', 'おい！オレのシャツがシワになっただろ！', '痛っ！今のはちょっと痛かった！', 'お前…今日は本気で覚悟してるのか？', '待て、顔つきが変わってきたぞ？'],
+        2: ['す…すみません！', '許してくださいぃぃ！', 'もう二度としません！', 'オレが悪かったですうう', 'ひざが…ひざが痛い…', 'もう…もう殴らないでください！'],
+        3: ['腕立て伏せって…なんだこれは…', 'はぁ…はぁ…まだ怒りが収まらないんですか？', '何でもします…はぁ…', 'この体勢…意外と楽ですね…', '腹筋が…腹筋が燃えてます…', 'わ…わかってます、今は本当に反省してます…']
+      },
+      punchWords: ['ドン！', 'バキッ！', 'ガツン！', 'イタッ！', 'ボコッ！', 'バシッ！', 'ドスッ！', 'パコッ！'],
+      forgiveLabel: '🙏 もう許してあげる',
+      forgiveLabelDone: '🕊️ 許しました！',
+      forgiveBadge: '🕊️ 許し完了・器の大きいモード',
+      forgiveLine: '許してくれてありがとうございます！！これからは真面目に生きます！！',
+      forgiveHint: '許しました！気が変わったらキャラクターをもう一度押して殴ろう 👊',
+      startBubble: 'おい、誰かオレを殴ってみようってのか？',
+      startAnnounce: '{name} 登場！{badge}',
+      forgiveBannerMain: '🕊️ 慈悲深い許し完了！',
+      forgiveBannerSub: '今日も器の大きい人でした 😌',
+      forgiveAnnounce: '許し完了！器の大きいモード。{line}',
+      resumeAnnounce: '殴り再開！{badge}',
+      stage2BannerMain: 'ステージ2・ひざまずき！',
+      stage2BannerSub: 'もう謝り始めてる…',
+      stage3BannerMain: 'ステージ3・腕立て伏せ！',
+      stage3BannerSub: 'さあ、思う存分殴ろう！',
+      hitAnnounce: '{n}回！{badge}',
+      doneBannerMain: 'ストレス発散 100%！',
+      doneBannerSub: '今日もお疲れさまでした 😌',
+      doneAnnounce: 'ストレス発散100パーセント！今日もお疲れさまでした',
+      gaugeDone: 'ストレス発散完了！😌',
+      combo: '🔥 {n}コンボ！'
+    },
+    zh: {
+      htmlLang: 'zh-Hant',
+      title: '職場壓力抒發拳擊',
+      desc: '寫下職場上你最想揍的人的名字，狠狠揍下去抒發壓力吧！搞笑2D拳擊小遊戲',
+      startAria: '職場壓力抒發拳擊 開始畫面',
+      heroKicker: '上班族壓力抒發機',
+      heroL1: '職場壓力',
+      heroL2: '抒發拳擊！',
+      lead: '「把職場上<mark>最想揍的人</mark>名字寫下來，狠狠揍一揍抒發壓力吧！」',
+      cardAria: '遊戲開始設定',
+      nameLabel: '最想揍的人的名字',
+      namePlaceholder: '例：金部長',
+      nameHelp: '留空的話，今天的目標就會是「金部長」。（最多12個字）',
+      defaultName: '金部長',
+      genderLegend: '請選擇角色性別',
+      genderAria: '角色性別',
+      gMale: '男生',
+      gFemale: '女生',
+      startBtn: '開始遊戲 🥊',
+      fineprint: '純屬娛樂 😄 千萬不要真的打人喔！<br>名字只會用在這畫面上，不會離開你的裝置。',
+      threadsAsideAria: '@ohoraaus Threads 介紹',
+      threadsNote: '去看看這個遊戲的製作者',
+      threadsBtn: '逛逛 @ohoraaus 的 Threads',
+      gameAria: '職場壓力抒發拳擊 遊戲畫面',
+      hudAria: '遊戲狀態',
+      targetK: '今日目標',
+      gaugeLabel: '壓力抒發',
+      gaugeAria: '壓力抒發進度',
+      hitK: '已揍次數',
+      hitUnit: '下',
+      stageAria: '要揍目標請點擊畫面。鍵盤請按空白鍵或 Enter。',
+      forgiveAria: '已原諒。要再揍請點擊畫面。鍵盤請按空白鍵或 Enter。',
+      resetBtn: '🔄 改揍別人 <small>（重設）</small>',
+      soundOff: '關閉音效',
+      soundOn: '開啟音效',
+      stages: {
+        1: { badge:'第1階段・囂張得很', hint:'用手指猛戳臉部開揍吧！ 👊' },
+        2: { badge:'第2階段・跪地求饒', hint:'他跪下了！繼續揍到他苦苦哀求吧 👊' },
+        3: { badge:'第3階段・伏地挺身', hint:'伏地挺身完成！現在儘管用力揍 👊🔥' }
+      },
+      lines: {
+        1: ['什麼…你現在是想對我動手？', '喂，這可不是開玩笑的？', '喂！你把我的襯衫弄皺了啦！', '好痛！剛剛那下有點痛欸！', '你…今天是真的有備而來嗎？', '等等，你的表情怎麼變了？'],
+        2: ['對…對不起！', '饒了我吧～', '我再也不敢了！', '是我錯了嗚嗚', '膝蓋…膝蓋好痛…', '別…別再打了！'],
+        3: ['伏地挺身是哪招…這什麼啦…', '呼…呼…氣還沒消嗎？', '我什麼都願意做…呃啊…', '這個姿勢…意外地滿舒服的…', '腹肌…腹肌快燒起來了…', '我…我現在是真的在懺悔了…']
+      },
+      punchWords: ['碰！', '啪！', '砰！', '哎唷！', '咚！', '揍！', '啪！', '磅！'],
+      forgiveLabel: '🙏 別再打了，原諒他',
+      forgiveLabelDone: '🕊️ 已原諒！',
+      forgiveBadge: '🕊️ 原諒完成・大肚量模式',
+      forgiveLine: '謝謝你原諒我！！我以後一定好好做人！！',
+      forgiveHint: '已原諒！如果改變心意，再點角色就能繼續揍 👊',
+      startBubble: '喂，是誰想揍我啊？',
+      startAnnounce: '{name} 登場！{badge}',
+      forgiveBannerMain: '🕊️ 慈悲的原諒完成了！',
+      forgiveBannerSub: '今天也是大肚量的好人 😌',
+      forgiveAnnounce: '原諒完成！大肚量模式。{line}',
+      resumeAnnounce: '繼續開揍！{badge}',
+      stage2BannerMain: '第2階段・跪地求饒！',
+      stage2BannerSub: '開始苦苦哀求了…',
+      stage3BannerMain: '第3階段・伏地挺身！',
+      stage3BannerSub: '現在儘管用力揍！',
+      hitAnnounce: '{n}下！{badge}',
+      doneBannerMain: '壓力抒發 100%！',
+      doneBannerSub: '今天也辛苦了 😌',
+      doneAnnounce: '壓力抒發100%！今天也辛苦了',
+      gaugeDone: '壓力抒發完成！😌',
+      combo: '🔥 {n}連擊！'
+    }
+  };
+  var LANG_KEY = 'bp.lang';
+  var SUPPORTED_LANGS = ['ko', 'en', 'ja', 'zh'];
+  var lang = 'ko';
+  try {
+    var savedLang = window.localStorage.getItem(LANG_KEY);
+    if(SUPPORTED_LANGS.indexOf(savedLang) !== -1) lang = savedLang;
+  } catch(e){}
+  var L = I18N[lang];
+  function fmt(tpl, vars){
+    return String(tpl).replace(/\{(\w+)\}/g, function(m, k){ return vars && vars[k] != null ? vars[k] : m; });
+  }
 
   /* ============================================================
      캐릭터 · 피격 흔적 · 이펙트 (순수 SVG 문자열 생성)
@@ -1036,25 +1388,7 @@ fieldset{ margin:0; padding:0; border:0; min-width:0; }
   var THRESH2 = 20, THRESH3 = 45;
   var MAX_HITS = THRESH3;
   var MARK_CAP = 16;
-  var STAGE_INFO = {
-    1: { badge:'1단계 · 기세등등', hint:'얼굴을 콕콕 눌러서 패세요! 👊' },
-    2: { badge:'2단계 · 무릎 꿇음', hint:'무릎 꿇었다! 계속 패서 싹싹 빌게 만드세요 👊' },
-    3: { badge:'3단계 · 엎드려 뻗쳐', hint:'엎드려 뻗쳐 완료! 이제 마음껏 패세요 👊🔥' }
-  };
-  var LINES = {
-    1: ['뭐야… 지금 나한테 손대는 거야?', '어이, 장난 아니지?', '야! 내 셔츠 구겨졌잖아!', '아야! 방금 건 좀 아팠어!', '너… 오늘 진짜 각오한 거야?', '잠깐만, 표정 좀 바뀌는데?'],
-    2: ['죄… 죄송합니다!', '살려주세요ㅠㅠ', '다신 안 그럴게요!', '제가 잘못했습니다 흑흑', '무릎이… 무릎이 아파요…', '그만… 그만 때려주세요!'],
-    3: ['엎드려 뻗쳐라니… 이게 무슨…', '하아… 하아… 아직도 화가 안 풀렸어요?', '뭐든 하겠습니다… 허억…', '이 자세… 의외로 편하네요…', '복근이… 복근이 타들어가요…', '저… 이제 진짜 반성 중입니다…']
-  };
-  var PUNCH_WORDS = ['퍽!', '빡!', '쾅!', '아얏!', '꽝!', '얍!', '퍽!', '빡!'];
-
-  var FORGIVE_LABEL = '🙏 그만 패고 용서해주기';
-  var FORGIVE_LABEL_DONE = '🕊️ 용서 완료!';
-  var FORGIVE_BADGE = '🕊️ 용서 완료 · 대인배 모드';
-  var FORGIVE_LINE = '용서해주셔서 감사합니다!! 앞으론 똑바로 살겠습니다!!';
-  var FORGIVE_HINT = '용서 완료! 마음이 바뀌면 캐릭터를 다시 눌러 패세요 👊';
-  var FORGIVE_ARIA = '용서 완료. 다시 때리려면 화면을 누르세요. 키보드는 스페이스나 엔터.';
-  var STAGE_ARIA = '타겟을 때리려면 화면을 누르세요. 키보드는 스페이스나 엔터.';
+  // 단계·대사·용서 문구 등 사용자에게 보이는 문자열은 모두 I18N[현재 언어]에서 읽는다.
 
   var reduceMotion = false;
   try { reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch(e){}
@@ -1072,10 +1406,11 @@ fieldset{ margin:0; padding:0; border:0; min-width:0; }
   var comboEl = $('combo-pop'), hintEl = $('hint-text');
   var btnReset = $('btn-reset'), btnSound = $('btn-sound'), btnForgive = $('btn-forgive'), liveEl = $('live');
 
-  var state = { playing:false, name:'', gender:'m', hits:0, combo:0, lastHit:0, stage:1, pct:0, sound:true, forgiven:false };
+  var state = { playing:false, name:'', autoName:false, gender:'m', hits:0, combo:0, lastHit:0, stage:1, pct:0, sound:true, forgiven:false };
   var timers = { bubble:0, combo:0, banner:0 };
   var lastLine = '';
   var runId = 0;
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll('.lang-btn'));
 
   function sget(k){ try { return window.sessionStorage.getItem(k); } catch(e){ return null; } }
   function sset(k, v){ try { window.sessionStorage.setItem(k, v); } catch(e){} }
@@ -1101,10 +1436,68 @@ fieldset{ margin:0; padding:0; border:0; min-width:0; }
   function updateSoundBtn(){
     btnSound.textContent = state.sound ? '🔊' : '🔇';
     btnSound.setAttribute('aria-pressed', state.sound ? 'true' : 'false');
-    btnSound.setAttribute('aria-label', state.sound ? '효과음 끄기' : '효과음 켜기');
+    btnSound.setAttribute('aria-label', state.sound ? L.soundOff : L.soundOn);
   }
   pickGender(draftGender, false);
   updateSoundBtn();
+
+  /* ---------- 언어 적용 ---------- */
+  function applyLang(next, save){
+    if(SUPPORTED_LANGS.indexOf(next) === -1) next = 'ko';
+    lang = next; L = I18N[lang];
+    document.documentElement.lang = L.htmlLang;
+    document.title = L.title;
+    var metaDesc = document.getElementById('meta-desc');
+    if(metaDesc) metaDesc.setAttribute('content', L.desc);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function(el){
+      var k = el.getAttribute('data-i18n');
+      if(L[k] != null) el.textContent = L[k];
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-html]'), function(el){
+      var k = el.getAttribute('data-i18n-html');
+      if(L[k] != null) el.innerHTML = L[k];
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-placeholder]'), function(el){
+      var k = el.getAttribute('data-i18n-placeholder');
+      if(L[k] != null) el.setAttribute('placeholder', L[k]);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-aria]'), function(el){
+      var k = el.getAttribute('data-i18n-aria');
+      if(L[k] != null) el.setAttribute('aria-label', L[k]);
+    });
+    langBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'); });
+
+    // 진행 중인 게임 화면의 동적 문구도 같은 언어로 맞춘다.
+    if(!state.playing){
+      hudName.textContent = L.defaultName;
+      hudStage.textContent = L.stages[1].badge;
+      gaugeLabel.textContent = L.gaugeLabel;
+      hintEl.textContent = L.stages[1].hint;
+      stageEl.setAttribute('aria-label', L.stageAria);
+      btnForgive.textContent = L.forgiveLabel;
+    } else if(state.forgiven){
+      if(state.autoName) hudName.textContent = L.defaultName;
+      hudStage.textContent = L.forgiveBadge;
+      hintEl.textContent = L.forgiveHint;
+      stageEl.setAttribute('aria-label', L.forgiveAria);
+      btnForgive.textContent = L.forgiveLabelDone;
+      if(bubbleEl.classList.contains('show')) bubbleText.textContent = L.forgiveLine;
+    } else {
+      if(state.autoName) hudName.textContent = L.defaultName;
+      hudStage.textContent = L.stages[state.stage].badge;
+      hintEl.textContent = L.stages[state.stage].hint;
+      stageEl.setAttribute('aria-label', L.stageAria);
+      btnForgive.textContent = L.forgiveLabel;
+      gaugeLabel.textContent = state.pct >= 100 ? L.gaugeDone : L.gaugeLabel;
+    }
+    lastLine = '';
+    updateSoundBtn();
+    if(save !== false){ try { window.localStorage.setItem(LANG_KEY, lang); } catch(e){} }
+  }
+  langBtns.forEach(function(b){
+    b.addEventListener('click', function(){ applyLang(b.dataset.lang, true); });
+  });
+  applyLang(lang, false);
 
   gBtns.forEach(function(b){
     b.addEventListener('click', function(){ pickGender(b.dataset.gender, true); });
@@ -1139,7 +1532,7 @@ fieldset{ margin:0; padding:0; border:0; min-width:0; }
     timers.banner = setTimeout(function(){ bannerEl.hidden = true; bannerEl.classList.remove('show'); }, kind === 'forgiven' ? 2600 : 1750);
   }
   function pickLine(stage){
-    var arr = LINES[stage] || LINES[1];
+    var arr = L.lines[stage] || L.lines[1];
     var line = arr[Math.floor(Math.random() * arr.length)];
     if(arr.length > 1 && line === lastLine){ line = arr[(arr.indexOf(line) + 1) % arr.length]; }
     lastLine = line;
@@ -1267,27 +1660,28 @@ fieldset{ margin:0; padding:0; border:0; min-width:0; }
     runId++;
     var raw = nameInput.value.replace(/\s+/g, ' ').trim();
     if(raw.length > 12) raw = raw.slice(0, 12);
-    var nm = raw || '김부장';
+    var nm = raw || L.defaultName;
     sset('bp.name', raw);
 
     state.playing = true;
     state.name = nm;
+    state.autoName = !raw;
     state.forgiven = false;
     state.hits = 0; state.combo = 0; state.lastHit = 0; state.stage = 1; state.pct = 0;
 
     btnForgive.disabled = false;
-    btnForgive.textContent = FORGIVE_LABEL;
-    stageEl.setAttribute('aria-label', STAGE_ARIA);
+    btnForgive.textContent = L.forgiveLabel;
+    stageEl.setAttribute('aria-label', L.stageAria);
     bannerEl.classList.remove('forgiven');
     hudName.textContent = nm;
-    hudStage.textContent = STAGE_INFO[1].badge;
+    hudStage.textContent = L.stages[1].badge;
     hudStage.className = 'stage-badge s1';
     hitNum.textContent = '0';
-    gaugeLabel.textContent = '스트레스 해소';
+    gaugeLabel.textContent = L.gaugeLabel;
     gaugePct.textContent = '0%';
     gaugeEl.setAttribute('aria-valuenow', '0');
     gaugeFill.style.width = '0%';
-    hintEl.textContent = STAGE_INFO[1].hint;
+    hintEl.textContent = L.stages[1].hint;
     stageEl.dataset.stage = '1';
     fxLayer.innerHTML = '';
     charBody.innerHTML = buildCharBody(state.gender, 1);
@@ -1301,12 +1695,12 @@ fieldset{ margin:0; padding:0; border:0; min-width:0; }
     elStart.hidden = true;
     elGame.hidden = false;
     try { window.scrollTo(0, 0); } catch(e){}
-    showBubble('어이, 누가 나 좀 때려볼 셈이야?', 2600);
+    showBubble(L.startBubble, 2600);
 
     var c = ensureAC();
     try { if(c && c.state === 'suspended' && c.resume) c.resume(); } catch(e){}
     try { stageEl.focus({ preventScroll:true }); } catch(e){ try { stageEl.focus(); } catch(e2){} }
-    announce(nm + ' 등장! ' + STAGE_INFO[1].badge);
+    announce(fmt(L.startAnnounce, { name:nm, badge:L.stages[1].badge }));
   }
 
   function resetGame(){
@@ -1314,12 +1708,12 @@ fieldset{ margin:0; padding:0; border:0; min-width:0; }
     state.playing = false;
     state.forgiven = false;
     btnForgive.disabled = false;
-    btnForgive.textContent = FORGIVE_LABEL;
-    stageEl.setAttribute('aria-label', STAGE_ARIA);
+    btnForgive.textContent = L.forgiveLabel;
+    stageEl.setAttribute('aria-label', L.stageAria);
     bannerEl.classList.remove('show', 'forgiven', 'done');
     elGame.hidden = true;
     elStart.hidden = false;
-    nameInput.value = state.name || '';
+    nameInput.value = state.autoName ? '' : (state.name || '');
     cancelAnimationFrameSafe();
     try { window.scrollTo(0, 0); } catch(e){}
     try { nameInput.focus({ preventScroll:true }); } catch(e){ try { nameInput.focus(); } catch(e2){} }
@@ -1344,36 +1738,36 @@ fieldset{ margin:0; padding:0; border:0; min-width:0; }
     charBody.innerHTML = buildForgivenChar(state.gender);
     var dmg = charBody.querySelector('.head-dmg');
     if(dmg) dmg.innerHTML = buildDamageByCount(state.stage, state.hits, markCountFor(state.hits), false, true);
-    hudStage.textContent = FORGIVE_BADGE;
+    hudStage.textContent = L.forgiveBadge;
     hudStage.className = 'stage-badge sf';
-    hintEl.textContent = FORGIVE_HINT;
+    hintEl.textContent = L.forgiveHint;
     stageEl.dataset.stage = 'forgiven';
-    stageEl.setAttribute('aria-label', FORGIVE_ARIA);
+    stageEl.setAttribute('aria-label', L.forgiveAria);
     btnForgive.disabled = true;
-    btnForgive.textContent = FORGIVE_LABEL_DONE;
+    btnForgive.textContent = L.forgiveLabelDone;
     bubbleEl.classList.remove('show');
-    showBubble(FORGIVE_LINE, 5200);
-    showBanner('🕊️ 자비로운 용서 완료!', '오늘도 대인배셨습니다 😌', false, 'forgiven');
+    showBubble(L.forgiveLine, 5200);
+    showBanner(L.forgiveBannerMain, L.forgiveBannerSub, false, 'forgiven');
     sfxForgive();
-    announce('용서 완료! 대인배 모드. ' + FORGIVE_LINE);
+    announce(fmt(L.forgiveAnnounce, { line:L.forgiveLine }));
   }
 
   function resumeFromForgiven(){
     if(!state.forgiven) return;
     state.forgiven = false;
     btnForgive.disabled = false;
-    btnForgive.textContent = FORGIVE_LABEL;
-    hudStage.textContent = STAGE_INFO[state.stage].badge;
+    btnForgive.textContent = L.forgiveLabel;
+    hudStage.textContent = L.stages[state.stage].badge;
     hudStage.className = 'stage-badge s' + state.stage;
-    hintEl.textContent = STAGE_INFO[state.stage].hint;
+    hintEl.textContent = L.stages[state.stage].hint;
     stageEl.dataset.stage = String(state.stage);
-    stageEl.setAttribute('aria-label', STAGE_ARIA);
+    stageEl.setAttribute('aria-label', L.stageAria);
     charBody.innerHTML = buildCharBody(state.gender, state.stage);
     var dmg = charBody.querySelector('.head-dmg');
     if(dmg) dmg.innerHTML = buildDamageByCount(state.stage, state.hits, markCountFor(state.hits), false);
     bannerEl.hidden = true;
     bannerEl.classList.remove('show', 'forgiven', 'done');
-    announce('다시 패기 시작! ' + STAGE_INFO[state.stage].badge);
+    announce(fmt(L.resumeAnnounce, { badge:L.stages[state.stage].badge }));
   }
 
   btnForgive.addEventListener('click', enterForgiven);
@@ -1419,7 +1813,7 @@ fieldset{ margin:0; padding:0; border:0; min-width:0; }
   }
 
   function spawnWord(tx, ty){
-    var word = PUNCH_WORDS[Math.floor(Math.random() * PUNCH_WORDS.length)];
+    var word = L.punchWords[Math.floor(Math.random() * L.punchWords.length)];
     var size = 40 + Math.floor(Math.random() * 10);
     var rot = Math.round(Math.random() * 26 - 13);
     var wx = Math.max(56, Math.min(344, tx));
@@ -1476,15 +1870,15 @@ fieldset{ margin:0; padding:0; border:0; min-width:0; }
     sfxPunch(comboNow);
 
     if(stageChanged){
-      if(stage === 2) showBanner('2단계 · 무릎 꿇음!', '싹싹 빌기 시작한다…', false);
-      else if(stage === 3) showBanner('3단계 · 엎드려 뻗쳐!', '이제 마음껏 패세요!', false);
+      if(stage === 2) showBanner(L.stage2BannerMain, L.stage2BannerSub, false);
+      else if(stage === 3) showBanner(L.stage3BannerMain, L.stage3BannerSub, false);
       sfxStage();
-      announce(hitsNow + '대! ' + STAGE_INFO[stage].badge);
+      announce(fmt(L.hitAnnounce, { n:hitsNow, badge:L.stages[stage].badge }));
     }
     if(hitMax){
       var doneMsg = function(){
-        showBanner('스트레스 해소 100%!', '오늘도 수고했어요 😌', true);
-        announce('스트레스 해소 100퍼센트! 오늘도 수고했어요');
+        showBanner(L.doneBannerMain, L.doneBannerSub, true);
+        announce(L.doneAnnounce);
       };
       if(stageChanged) setTimeout(doneMsg, 1750);
       else doneMsg();
@@ -1513,15 +1907,15 @@ fieldset{ margin:0; padding:0; border:0; min-width:0; }
     gaugePct.textContent = pct + '%';
     var hitMax = state.pct < 100 && pct >= 100;
     state.pct = pct;
-    if(hitMax) gaugeLabel.textContent = '스트레스 해소 완료! 😌';
+    if(hitMax) gaugeLabel.textContent = L.gaugeDone;
     if(stageChanged){
-      hudStage.textContent = STAGE_INFO[stage].badge;
+      hudStage.textContent = L.stages[stage].badge;
       hudStage.className = 'stage-badge s' + stage;
-      hintEl.textContent = STAGE_INFO[stage].hint;
+      hintEl.textContent = L.stages[stage].hint;
       stageEl.dataset.stage = String(stage);
     }
     if(comboNow >= 2){
-      comboEl.textContent = '🔥 ' + comboNow + '콤보!';
+      comboEl.textContent = fmt(L.combo, { n:comboNow });
       comboEl.classList.remove('show');
       void comboEl.offsetWidth;
       comboEl.classList.add('show');
